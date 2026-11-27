@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>Auth True | Page authenticatios</title>
+
+<!-- USING YOUR logo.svg AS FAVICON -->
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="shortcut icon" href="/logo.svg">
+<link rel="apple-touch-icon" href="/logo.svg">
+<meta name="theme-color" content="#8b00ff">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.desc {
+  user-select: text;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1a0025, #0b0014 70%);
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 0;
+}
+
+/* Grid background */
+.grid {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Intro Screen */
+.intro-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #2a0040, #0a0018);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s;
+  opacity: 1;
+  visibility: visible;
+}
+
+.intro-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-logo {
+  text-align: center;
+  animation: floatAnim 2s ease-in-out infinite;
+}
+
+.intro-logo img {
+  width: 400px;
+  max-width: 75%;
+  filter: drop-shadow(0 0 35px #c300ff);
+}
+
+/* Bigger logo on desktop */
+@media (min-width: 1024px) {
+  .intro-logo img {
+    width: 550px;
+    max-width: 80%;
+  }
+}
+
+.intro-sub {
+  font-size: clamp(16px, 5vw, 22px);
+  color: #d0a0ff;
+  margin-top: 1rem;
+  letter-spacing: 2px;
+}
+
+.continue-btn {
+  background: linear-gradient(135deg, #9b30ff, #7a1fcc);
+  border: none;
+  padding: 14px 48px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+  border-radius: 60px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #9b30ff;
+  transition: all 0.3s ease;
+  animation: pulseBtn 1.5s infinite;
+  margin-top: 2rem;
+}
+
+.continue-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px #c300ff;
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulseBtn {
+  0% { box-shadow: 0 0 0 0 rgba(155, 48, 255, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(155, 48, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(155, 48, 255, 0); }
+}
+
+/* Main Content */
+.main-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2rem 3rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.main-content.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* AUTH TRUE LOGO - MALAKI AT MAHABA SA DESKTOP */
+.auth-logo {
+  text-align: center;
+  width: 100%;
+  margin: 0.5rem 0 1rem 0;
+  opacity: 0;
+  transform: translateY(80px) scale(0.9);
+  animation: logoFlyToTop 1.2s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+@keyframes logoFlyToTop {
+  0% { opacity: 0; transform: translateY(80px) scale(0.9); }
+  40% { opacity: 1; transform: translateY(-15px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-logo img {
+  width: 320px;
+  max-width: 60%;
+  filter: drop-shadow(0 0 15px #b200ff);
+  animation: logoGlow 2.5s infinite alternate;
+}
+
+/* DESKTOP - MAS MALAKI AT MAHABA ANG LOGO */
+@media (min-width: 1024px) {
+  .auth-logo img {
+    width: 500px;
+    max-width: 70%;
+  }
+}
+
+@keyframes logoGlow {
+  0% { filter: drop-shadow(0 0 10px #b200ff); }
+  100% { filter: drop-shadow(0 0 35px #ff44ff) drop-shadow(0 0 20px #b200ff); }
+}
+
+/* Cards - MAS MALAKI SA DESKTOP */
+.card {
+  width: min(750px, 94%);
+  background: rgba(10, 3, 22, 0.85);
+  backdrop-filter: blur(16px);
+  border: 2px solid rgba(200, 0, 255, 0.7);
+  border-radius: 60px;
+  text-align: center;
+  box-shadow: 0 35px 60px rgba(0,0,0,0.7), 0 0 50px rgba(160,0,255,0.55);
+  position: relative;
+  margin: 0 auto 1.8rem;
+  padding: 1.5rem 2rem;
+  opacity: 0;
+  transform: translateX(150px);
+}
+
+/* DESKTOP - MAS MALAKING CARDS */
+@media (min-width: 1024px) {
+  .card {
+    width: min(850px, 85%);
+    padding: 2rem 2.5rem;
+    border-radius: 70px;
+    margin-bottom: 2rem;
+  }
+}
+
+.card.slide-in {
+  animation: slideInWithShake 0.7s cubic-bezier(0.25, 1.5, 0.5, 1) forwards;
+}
+
+@keyframes slideInWithShake {
+  0% { opacity: 0; transform: translateX(200px) rotate(5deg); }
+  40% { opacity: 1; transform: translateX(-15px) rotate(-2deg); }
+  55% { transform: translateX(8px) rotate(1deg); }
+  70% { transform: translateX(-4px) rotate(-0.5deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0); }
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.5s; }
+.card:nth-child(4) { animation-delay: 0.7s; }
+
+.badge {
+  position: absolute;
+  top: -16px;
+  left: 28px;
+  background: linear-gradient(105deg, #c300ff, #aa22ff);
+  padding: 7px 24px;
+  border-radius: 60px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 0 20px #c45eff;
+  color: white;
+}
+
+@media (min-width: 1024px) {
+  .badge {
+    top: -18px;
+    left: 32px;
+    padding: 8px 28px;
+    font-size: 16px;
+  }
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  .brand-row {
+    gap: 50px;
+    margin-bottom: 25px;
+  }
+}
+
+.card-vercel-img {
+  width: 120px;
+  filter: drop-shadow(0 0 20px #e5aaff);
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .card-vercel-img {
+    width: 150px;
+  }
+}
+
+.splunk-name, .injuries-name, .immortal-name {
+  font-size: 3.2rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+@media (min-width: 1024px) {
+  .splunk-name, .injuries-name, .immortal-name {
+    font-size: 4rem;
+    letter-spacing: 8px;
+  }
+}
+
+.splunk-name {
+  background: linear-gradient(145deg, #ffffff, #f5ccff, #e6acff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.injuries-name {
+  background: linear-gradient(145deg, #a8ff78, #78ffd6, #4caf50);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.immortal-name {
+  background: linear-gradient(145deg, #ff4d4d, #cc0000, #8b0000);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.desc {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #f8f0ff;
+  background: rgba(25, 5, 45, 0.6);
+  padding: 14px 20px;
+  border-radius: 32px;
+  margin-top: 12px;
+  border: 1px solid rgba(200, 120, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: text;
+}
+
+@media (min-width: 1024px) {
+  .desc {
+    font-size: 1.15rem;
+    padding: 18px 26px;
+    border-radius: 40px;
+    line-height: 1.65;
+  }
+}
+
+.desc.purple-active {
+  background: linear-gradient(135deg, #9b30ff, #7a1fcc) !important;
+  color: white !important;
+  border-color: #ffbbff !important;
+  box-shadow: 0 0 22px #b77eff;
+}
+
+.card-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  .card-icon-row {
+    gap: 50px;
+    margin-bottom: 25px;
+  }
+}
+
+.immortal-logo-img {
+  width: 110px;
+  filter: drop-shadow(0 0 20px #ff3333);
+  animation: floatSoft 3s ease-in-out infinite;
+  border-radius: 24px;
+}
+
+@media (min-width: 1024px) {
+  .immortal-logo-img {
+    width: 140px;
+  }
+}
+
+.card-emoji {
+  font-size: 95px;
+  filter: drop-shadow(0 0 18px #ffcc00);
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .card-emoji {
+    font-size: 120px;
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.info-text {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #b88eff;
+  background: rgba(0,0,0,0.4);
+  padding: 10px 24px;
+  border-radius: 60px;
+}
+
+@media (min-width: 1024px) {
+  .info-text {
+    font-size: 1rem;
+    padding: 12px 30px;
+  }
+}
+
+/* Modal */
+.purple-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.purple-modal.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background: linear-gradient(145deg, #1a0030, #0d0020);
+  border: 2px solid #c300ff;
+  border-radius: 48px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 85%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(195,0,255,0.5);
+}
+
+.modal-icon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e6ccff, #c084fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.modal-message {
+  color: #d0b0ff;
+  margin: 1rem 0;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.modal-btn {
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+}
+
+.modal-btn.continue {
+  background: linear-gradient(135deg, #9b30ff, #7a1fcc);
+  color: white;
+  box-shadow: 0 0 15px #9b30ff;
+}
+
+.modal-btn.cancel {
+  background: rgba(255,255,255,0.1);
+  color: #d0b0ff;
+  border: 1px solid rgba(195,0,255,0.5);
+}
+
+@media (max-width: 768px) {
+  .card { padding: 1rem; }
+  .desc { font-size: 0.8rem; padding: 10px 14px; }
+  .auth-logo img { width: 200px; }
+  .splunk-name, .injuries-name, .shockify-name, .immortal-name { font-size: 2rem; letter-spacing: 2px; }
+  .card-vercel-img { width: 85px; }
+  .immortal-logo-img { width: 75px; }
+  .card-emoji { font-size: 65px; }
+  .badge { font-size: 11px; padding: 4px 14px; top: -12px; left: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid"></div>
+
+<!-- INTRO SCREEN -->
+<div id="introScreen" class="intro-screen">
+  <div class="intro-logo">
+    <img src="https://www.image2url.com/r2/default/images/1776096130634-9579fbaf-5ca5-4a96-a3ca-da376cd1ebea.jpg" alt="Auth True">
+  </div>
+  <div class="intro-sub">⚡ PREMIUM GENERATORS ⚡</div>
+  <button id="continueBtn" class="continue-btn">CONTINUE →</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" class="main-content">
+  <!-- AUTH TRUE LOGO - IMAGE LANG, WALANG DUPLICATE TEXT -->
+  <div class="auth-logo">
+    <img src="https://www.image2url.com/r2/default/images/1776096130634-9579fbaf-5ca5-4a96-a3ca-da376cd1ebea.jpg" alt="Auth True">
+  </div>
+
+  <!-- CARD 1: SPLUNK -->
+  <div class="card">
+    <div class="badge">⭐ RECOMMENDED</div>
+    <div class="brand-row">
+      <img class="card-vercel-img" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/4333-removebg-preview-lfnoxBj5dx14t7o7jncGLgUdCccdb2.png" alt="Splunk">
+      <h2 class="splunk-name">Splunk</h2>
+    </div>
+    <div class="desc" data-url="https://shorturl.asia/fyuo0n" data-name="Splunk Generator">
+      🔥 <strong>Splunk OG Generator</strong> — Beaming Site Since 2020 (Recommended)<br>
+      ✔ Auto Age · ✔ Auto Security · ✔ Auto Add Email · ✨ Better Embeds · ✨ 2FA Disabler
+    </div>
+  </div>
+
+  <!-- CARD 2: INJURIES -->
+  <div class="card">
+    <div class="card-icon-row">
+      <span class="card-emoji" style="filter: drop-shadow(0 0 12px #4caf50);">🍀</span>
+      <h2 class="injuries-name">Injuries</h2>
+    </div>
+    <div class="desc" data-url="https://www.logged.tg/auth/authtruex" data-name="Injuries Generator">
+      🍀 <strong>Injuries Generator</strong> — Premium Access & Recovery Tool<br>
+      ✔ Auto Login · ✔ Session Grabber · ✔ Token Recovery · ✨ 2FA Bypass · ✨ Account Shield
+    </div>
+  </div>
+
+  <!-- CARD 4: IMMORTAL -->
+  <div class="card">
+    <div class="card-icon-row">
+      <img class="immortal-logo-img" src="https://www.image2url.com/r2/default/images/1776102108463-441d592e-6414-4609-a8f2-52ee994ff51f.png" alt="Immortal">
+      <h2 class="immortal-name">Immortal</h2>
+    </div>
+    <div class="desc" data-url="https://shorturl.asia/bcz47v" data-name="Immortal Generator">
+      💀 <strong>Immortal Generator</strong> — Eternal Beaming & Unbreakable Access<br>
+      ✔ Unlimited Lifetime · ✔ Advanced Bypass · ✨ God Mode Security · ✨ 2FA Annihilator
+    </div>
+  </div>
+  
+  <div class="info-text">💜 Click any generator → Purple confirmation (opens in new tab)</div>
+</div>
+
+<!-- MODAL -->
+<div id="purpleModal" class="purple-modal">
+  <div class="modal-content">
+    <div class="modal-icon">⚡</div>
+    <div class="modal-title" id="modalTitle">Continue?</div>
+    <div class="modal-message" id="modalMessage"></div>
+    <div class="modal-buttons">
+      <button id="modalCancelBtn" class="modal-btn cancel">Cancel</button>
+      <button id="modalContinueBtn" class="modal-btn continue">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const introScreen = document.getElementById('introScreen');
+  const mainContent = document.getElementById('mainContent');
+  const continueBtn = document.getElementById('continueBtn');
+  
+  continueBtn.addEventListener('click', () => {
+    introScreen.classList.add('hide');
+    setTimeout(() => {
+      mainContent.classList.add('visible');
+      document.querySelectorAll('.card').forEach(card => card.classList.add('slide-in'));
+    }, 400);
+  });
+  
+  const modal = document.getElementById('purpleModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMessage = document.getElementById('modalMessage');
+  const modalCancel = document.getElementById('modalCancelBtn');
+  const modalContinue = document.getElementById('modalContinueBtn');
+  
+  let pendingUrl = null;
+  let pendingBox = null;
+  
+  function showModal(name, url, box) {
+    pendingUrl = url;
+    pendingBox = box;
+    modalTitle.textContent = name;
+    modalMessage.innerHTML = `You are about to access <strong style="color:#c084fc">${name}</strong>.<br><br>This will open in a NEW TAB.<br><br>Continue?`;
+    modal.classList.add('active');
+  }
+  
+  function hideModal() {
+    modal.classList.remove('active');
+    pendingUrl = null;
+    pendingBox = null;
+  }
+  
+  modalContinue.addEventListener('click', () => {
+    if (pendingUrl && pendingBox) {
+      document.querySelectorAll('.desc').forEach(b => b.classList.remove('purple-active'));
+      pendingBox.classList.add('purple-active');
+      const url = pendingUrl;
+      hideModal();
+      setTimeout(() => window.open(url, '_blank'), 50);
+    }
+  });
+  
+  modalCancel.addEventListener('click', hideModal);
+  modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
+  
+  document.querySelectorAll('.desc[data-url]').forEach(box => {
+    const url = box.getAttribute('data-url');
+    const name = box.getAttribute('data-name') || 'Generator';
+    box.addEventListener('click', e => {
+      e.stopPropagation();
+      showModal(name, url, box);
+    });
+  });
+</script>
+
+</body>
+</html>
